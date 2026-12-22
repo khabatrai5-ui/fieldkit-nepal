@@ -1,0 +1,9 @@
+[
+ {"capability":"code","source":"FIELDKIT_v2.zip (vanilla JS single page)","outcome":"rebuild as TanStack Start routes","status":"in_progress","next_action":"build and verify"},
+ {"capability":"schema","source":"supabase/migrations 0001-0003","outcome":"migrate to Lovable Cloud, adapted for Lovable Auth (no auth.users FK/trigger) plus grants","status":"pending","next_action":"apply migration"},
+ {"capability":"records","source":"none in archive (local browser data only)","outcome":"nothing to import","status":"accepted","next_action":"none"},
+ {"capability":"auth identities","source":"Supabase email+password (never configured, .env empty)","outcome":"Lovable Auth; no existing users","status":"in_progress","next_action":"wire sign-in"},
+ {"capability":"authorization","source":"RLS + role_in + sync_apply","outcome":"keep","status":"pending","next_action":"verify as test user"},
+ {"capability":"offline shell","source":"hand-written service worker","outcome":"vite-plugin-pwa, published site only","status":"pending","next_action":"verify after publish"},
+ {"capability":"verification","source":"tests/surveys.test.ts","outcome":"port to src/test","status":"pending","next_action":"run"}
+]
