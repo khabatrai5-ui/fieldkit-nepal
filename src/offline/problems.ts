@@ -7,6 +7,7 @@ export const problemSchema = z.object({
   village: z.string().trim().min(1, "Enter the village").max(80),
   category: z.enum(NEEDS, { message: "Choose a category" }),
   description: z.string().trim().min(1, "Describe the problem").max(500),
+  urgency: z.enum(["low", "medium", "high"]).default("medium"),
 });
 
 export async function listProblems(s: Scope): Promise<Problem[]> {
@@ -25,6 +26,7 @@ export async function addProblem(
     ...data,
     ...s,
     id: newId(),
+    urgency: data.urgency,
     status: "open",
     deleted: false,
     created_at: new Date().toISOString(),

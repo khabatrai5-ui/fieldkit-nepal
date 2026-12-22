@@ -105,6 +105,7 @@ async function syncProblems(s: Scope): Promise<void> {
       category: p.category,
       description: p.description,
       status: p.status,
+      urgency: p.urgency,
       deleted: p.deleted,
       created_at: p.created_at,
     });
@@ -119,7 +120,7 @@ async function syncProblems(s: Scope): Promise<void> {
   }
   const { data, error } = await supabase
     .from("problems")
-    .select("id, village, category, description, status, deleted, created_at")
+    .select("id, village, category, description, status, urgency, deleted, created_at")
     .eq("workspace_id", s.workspace_id)
     .order("created_at", { ascending: false })
     .limit(1000);
@@ -134,6 +135,7 @@ async function syncProblems(s: Scope): Promise<void> {
       category: r.category,
       description: r.description,
       status: r.status === "solved" ? "solved" : "open",
+      urgency: r.urgency === "high" || r.urgency === "low" ? r.urgency : "medium",
       deleted: r.deleted,
       created_at: r.created_at,
       dirty: false,

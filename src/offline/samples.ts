@@ -4,7 +4,11 @@ import { addProblem } from "./problems";
 import { submitSurvey } from "./surveys";
 
 const pick = <T,>(list: readonly T[], i: number): T => list[i % list.length] as T;
-const VILLAGES = ["Sundarpur", "Bhirkot", "Rampur", "Shantipur"] as const;
+const PLACES = [
+  { district: "Gorkha", municipality: "Aarughat Rural Municipality", villages: ["Kanchanpur", "Palungtar"] },
+  { district: "Sindhupalchok", municipality: "Melamchi Municipality", villages: ["Thuladobhan", "Talamarang"] },
+  { district: "Nuwakot", municipality: "Bidur Municipality", villages: ["Kakani", "Belkot"] },
+] as const;
 const JOBS = ["Agriculture", "Daily wage", "Business"] as const;
 
 // Adds labelled sample rows on this device only. They carry sample: true, are never
@@ -12,12 +16,13 @@ const JOBS = ["Agriculture", "Daily wage", "Business"] as const;
 export async function addSamples(s: Scope): Promise<void> {
   await removeSamples();
   for (let i = 0; i < 16; i++) {
+    const place = PLACES[i % PLACES.length];
     await submitSurvey(
       s,
       {
         household_code: "SAMPLE-" + (101 + i),
-        municipality: "Sample Municipality",
-        village_name: pick(VILLAGES, i),
+        municipality: place.municipality,
+        village_name: pick(place.villages, Math.floor(i / PLACES.length)),
         ward_number: 1 + (i % 5),
         household_size: 3 + (i % 5),
         drinking_water_source: pick(WATER, i),
@@ -42,12 +47,13 @@ export async function addSamples(s: Scope): Promise<void> {
     );
   }
   const problems = [
-    ["Sundarpur", "Drinking Water", "Main tap has been dry for a week"],
-    ["Bhirkot", "Road Infrastructure", "Landslide blocks the school road"],
-    ["Rampur", "Healthcare", "Health post has no medicine stock"],
+    ["Kanchanpur", "Drinking Water", "Main tap has been dry for a week", "high"],
+    ["Thuladobhan", "Road Infrastructure", "Landslide blocks the school road", "high"],
+    ["Belkot", "Healthcare", "Health post has no medicine stock", "medium"],
+    ["Kakani", "Sanitation", "Open dump near the primary school", "low"],
   ] as const;
-  for (const [village, category, description] of problems) {
-    await addProblem(s, { village, category, description }, { sample: true });
+  for (const [village, category, description, urgency] of problems) {
+    await addProblem(s, { village, category, description, urgency }, { sample: true });
   }
 }
 

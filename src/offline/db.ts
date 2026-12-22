@@ -41,6 +41,7 @@ export interface Problem extends Scope {
   village: string;
   category: string;
   description: string;
+  urgency: "low" | "medium" | "high";
   status: "open" | "solved";
   deleted: boolean;
   created_at: string;
