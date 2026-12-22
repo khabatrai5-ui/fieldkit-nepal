@@ -57,8 +57,8 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
 function Brand() {
   return (
     <div className="px-3 pb-5">
-      <div className="text-sm font-semibold tracking-[0.18em] text-sidebar-accent-foreground">FIELDKIT</div>
-      <div className="text-xs text-sidebar-foreground/70">Household surveys</div>
+      <div className="text-sm font-semibold tracking-[0.22em] text-sidebar-accent-foreground">FIELDKIT</div>
+      <div className="text-xs text-sidebar-foreground/70">Household surveys · Nepal</div>
     </div>
   );
 }
@@ -137,7 +137,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="min-w-0 truncate text-sm font-semibold">{title}</div>
           <StatusPill />
         </header>
-        <main className="mx-auto max-w-5xl px-3 py-5 sm:px-6">{children}</main>
+        <main className="mx-auto max-w-5xl px-3 py-6 sm:px-6 sm:py-8">{children}</main>
       </div>
     </div>
   );
