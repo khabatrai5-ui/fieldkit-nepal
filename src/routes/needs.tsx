@@ -22,19 +22,11 @@ export const Route = createFileRoute("/needs")({
   component: Needs,
 });
 
-const URGENCY = [
-  { key: "low", label: "Low" },
-  { key: "medium", label: "Medium" },
-  { key: "high", label: "High" },
-] as const;
-type Urgency = (typeof URGENCY)[number]["key"];
-
 function Needs() {
   const { ready, records, problems, scope, local, hasSamples } = useFieldkit();
   const [village, setVillage] = useState("");
   const [category, setCategory] = useState("");
   const [description, setDescription] = useState("");
-  const [urgency, setUrgency] = useState<Urgency>("medium");
   const [error, setError] = useState<string | null>(null);
   if (!ready) return <Loading />;
 
@@ -45,11 +37,10 @@ function Needs() {
 
   const add = async () => {
     try {
-      await addProblem(scope, { village, category, description, urgency });
+      await addProblem(scope, { village, category, description });
       setVillage("");
       setCategory("");
       setDescription("");
-      setUrgency("medium");
       setError(null);
       requestSync();
       toast.success("Problem saved on this device");
@@ -102,26 +93,6 @@ function Needs() {
             </Label>
             <Textarea id="pd" className="bg-card" rows={2} maxLength={500} value={description} onChange={(e) => setDescription(e.target.value)} />
           </div>
-          <div className="sm:col-span-2">
-            <Label className="mb-1.5 block">Urgency</Label>
-            <div role="radiogroup" aria-label="Urgency" className="flex flex-wrap gap-2">
-              {URGENCY.map((u) => (
-                <button
-                  key={u.key}
-                  type="button"
-                  role="radio"
-                  aria-checked={urgency === u.key}
-                  onClick={() => setUrgency(u.key)}
-                  className={cn(
-                    "h-10 min-w-20 flex-1 rounded-md border px-3 text-sm transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring sm:flex-none",
-                    urgency === u.key ? "border-emerald bg-emerald text-emerald-foreground" : "bg-card hover:border-emerald",
-                  )}
-                >
-                  {u.label}
-                </button>
-              ))}
-            </div>
-          </div>
           <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
             <Button type="submit" className="h-10">
               Add problem
@@ -146,18 +117,6 @@ function Needs() {
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <span className="font-medium">{p.village}</span>
                     <span className="text-xs text-muted-foreground">{p.category}</span>
-                    <span
-                      className={cn(
-                        "rounded-full px-2 py-0.5 text-xs font-medium",
-                        p.urgency === "high"
-                          ? "bg-destructive/10 text-destructive"
-                          : p.urgency === "low"
-                            ? "bg-muted text-muted-foreground"
-                            : "bg-warning/10 text-warning",
-                      )}
-                    >
-                      {p.urgency === "high" ? "High urgency" : p.urgency === "low" ? "Low urgency" : "Medium urgency"}
-                    </span>
                     <span className={cn("text-xs font-medium", p.status === "solved" ? "text-emerald" : "text-warning")}>
                       {p.status === "solved" ? "Solved" : "Open"}
                     </span>

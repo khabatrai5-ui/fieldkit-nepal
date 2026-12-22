@@ -34,12 +34,7 @@ export function Panel({
   children: ReactNode;
 }) {
   return (
-    <section
-      className={cn(
-        "min-w-0 rounded-lg border bg-card p-4 shadow-[var(--shadow-card)]",
-        className,
-      )}
-    >
+    <section className={cn("min-w-0 rounded-md border bg-card p-4", className)}>
       {(title || action) && (
         <div className="mb-3 flex items-center gap-2">
           <h2 className="mr-auto text-sm font-semibold">{title}</h2>
@@ -53,11 +48,11 @@ export function Panel({
 
 export function Stats({ items }: { items: [label: string, value: number | string][] }) {
   return (
-    <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+    <div className="mb-4 grid grid-cols-2 overflow-hidden rounded-md border bg-card md:grid-cols-4">
       {items.map(([label, value]) => (
-        <div key={label} className="rounded-lg border bg-card p-4 shadow-[var(--shadow-card)]">
-          <div className="text-2xl font-semibold tabular-nums tracking-tight">{value}</div>
-          <div className="mt-0.5 text-xs font-medium text-muted-foreground">{label}</div>
+        <div key={label} className="-mb-px -mr-px border-b border-r p-4">
+          <div className="text-2xl font-semibold tabular-nums">{value}</div>
+          <div className="text-xs text-muted-foreground">{label}</div>
         </div>
       ))}
     </div>
@@ -65,18 +60,18 @@ export function Stats({ items }: { items: [label: string, value: number | string
 }
 
 const TAG: Record<SyncTag, string> = {
-  Sample: "border-dashed bg-muted/60 text-muted-foreground",
-  Synced: "border-transparent bg-emerald/10 text-emerald",
-  Pending: "border-transparent bg-warning/10 text-warning",
-  "On device": "border-transparent bg-muted text-muted-foreground",
-  Failed: "border-transparent bg-destructive/10 text-destructive",
+  Sample: "border-dashed text-muted-foreground",
+  Synced: "border-transparent text-emerald",
+  Pending: "border-transparent text-warning",
+  "On device": "border-transparent text-muted-foreground",
+  Failed: "border-transparent text-destructive",
 };
 export function Tag({ kind }: { kind: SyncTag }) {
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs font-medium",
-        kind === "Sample" ? "uppercase tracking-wide" : "",
+        "inline-flex shrink-0 items-center gap-1.5 rounded border text-xs font-medium",
+        kind === "Sample" ? "px-1.5 py-0.5 uppercase tracking-wide" : "",
         TAG[kind],
       )}
     >
@@ -218,7 +213,7 @@ export function Choice({
 export function SampleBanner({ show }: { show: boolean }) {
   if (!show) return null;
   return (
-    <div className="mb-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-lg border border-dashed bg-muted/50 px-4 py-3 text-sm">
+    <div className="mb-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-md border border-dashed bg-card px-4 py-2.5 text-sm">
       <p className="min-w-0">
         <span className="font-medium">Sample data.</span>{" "}
         <span className="text-muted-foreground">Not real. Stays on this device, never synced.</span>
